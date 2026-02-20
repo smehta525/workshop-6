@@ -1,3 +1,4 @@
+using System.Linq;
 using EventsApi.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -57,7 +58,7 @@ public class EventsController : ControllerBase
             Location = "Scioto Mile, Columbus, OH",
             Description = "Outdoor concert featuring regional indie and alternative artists along the downtown riverfront.",
             AvailableTickets = 300,
-            Price = 40
+            Price = 0
         },
         new Event
         {
@@ -70,10 +71,23 @@ public class EventsController : ControllerBase
             Price = 20
         }
     };
+    [HttpGet]
+public IActionResult GetEvents()
+{
+    return Ok(_events);
+}
 
-    // GET api/events
+[HttpGet("{id}")]
+public IActionResult GetEventById(int id)
+{
+    var eventItem = _events.FirstOrDefault(e => e.Id == id);
 
+    if (eventItem == null)
+    {
+        return NotFound();
+    }
 
-    // GET api/events/{id}
+    return Ok(eventItem);
+}
 
 }
